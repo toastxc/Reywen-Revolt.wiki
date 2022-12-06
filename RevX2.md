@@ -1,5 +1,5 @@
-## RevX (Reywen X Revolt) 
-is the primary library for interacting with Revolt via http requests, RevX is not feature complete but covers most important features for interacting with Revolt. These include:
+
+RevX2 is the primary library for interacting with Revolt via http requests, RevX is not feature complete but covers most important features for interacting with Revolt. These include:
 - rev_user
 - rev_send
 - rev_del
