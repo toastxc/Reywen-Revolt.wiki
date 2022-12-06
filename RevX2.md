@@ -11,9 +11,7 @@ We plan on expanding RevX to have more functionality in future, but for now send
 
 These functions by themselves are difficult to use and require data structures just to use, because of this there is an abstraction layer for developers called lreywen.
 
-### Example
-
-#### rev_send() 
+### rev_send() 
 ```rust
 // both auth and input_message are predefined
 
@@ -26,7 +24,7 @@ let payload = RMessagePayload {
 
 let send_message = rev_send(auth, input_message, payload).await;
 ```
-#### send() 
+### send() 
 ```rust
 // both auth and input_message are predefined
 
