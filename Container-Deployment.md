@@ -14,6 +14,7 @@ Once completed your container is complete and ready for deployment.
 buildah from rust
 buildah run rust-working-container wget https://raw.githubusercontent.com/toastxc/Reywen-Revolt/main/.podman/debian.sh
 buildah run rust-working-container sh debian.sh
+# run again to test if the server works, you should get a 'Websocket protocl' Error 
 buildah config --entrypoint "sh debian.sh -D FOREGROUND" rust-working-container
 buildah commit rust-working-container reywen
 ```
