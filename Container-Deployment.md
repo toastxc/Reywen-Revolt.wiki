@@ -20,14 +20,14 @@ buildah config --entrypoint "sh debian.sh -D FOREGROUND" rust-working-container
 buildah commit rust-working-container reywen
 ```
 
-### Deploying container 
+### Deploying Container 
 How a container is deployed is up to you, but here's a basic guideline for deployment.
 There are two important parts of this command, the pod and the volume. It is recommended to run Reywen in a pod so that it can connect to mongodb for database functionality. the volume is used for modifying configurations for both reywen and its plugins.
 
 ```bash 
 dir=$( echo "/home/"$USER"/Downloads/reywen")
 
-#### reywen container
+#### Reywen Container
 podman run  -d -it  \
         --name reywen-server \
         -v $dir/config:/config \
@@ -35,7 +35,7 @@ podman run  -d -it  \
         localhost/reywen
 ```
 
-#### mongodb container
+#### Mongodb Container
 It is very important to save the password and username of mongodb so that it can be added in reywen configurations once deployed.
 ```bash
 podman run -d \
