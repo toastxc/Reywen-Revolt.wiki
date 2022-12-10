@@ -54,7 +54,7 @@ podman pod create \
         --name reywen \
         -p 8000:443
 ```
-#### updating
+#### Updating
 Luckily updating Reywen easy, and can be done while the container is running!
 ```bash
 container=$( echo "podman exec reywen-server" )
