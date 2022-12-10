@@ -54,5 +54,13 @@ podman pod create \
         --name reywen \
         -p 8000:443
 ```
+#### updating
+Luckily updating Reywen easy, and can be done while the container is running!
+```bash
+container=$( echo "podman exec reywen-server" )
+$container rm Reywen-Revolt -r
+$container sh debian.sh
+```
+Once done the container may need to be restarted.
 
 
