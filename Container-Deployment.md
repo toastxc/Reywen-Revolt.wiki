@@ -56,12 +56,14 @@ podman pod create \
 ```
 #### Updating
 Luckily updating Reywen easy, and can be done while the container is running!
-WARNING: THIS WILL REMOVED CONFIGURATION SO MAKE A BACKUP
+WARNING: THIS WILL REMOVED CONFIGURATION SO MAKE A BACKUP.
 Once done the container may need to be restarted.
 ```bash
-container=$( echo "podman exec reywen-server" )
+name=$( "reywen-server" ) # container name
+container=$( echo "podman exec $name" )
 $container rm Reywen-Revolt -r
 $container sh debian.sh
+podman restart $name
 ```
 
 
