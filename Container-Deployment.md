@@ -31,6 +31,15 @@ buildah run rust-working-container sh debian.sh
 buildah config --entrypoint "sh debian.sh -D FOREGROUND" rust-working-container
 buildah commit rust-working-container reywen
 ```
+#### Pod
+A pod is a collection of containers, it is required for Reywen if you intend to connect to any database or similar service. By default secure websocket operates over port 443 but since this is a privileged port non-root podman cannot use it. In the example below internal 443 is port mapped to 1086.
+```bash
+podman pod create \
+        --name reywen \
+        -p 1086:443
+```
+
+
 
 ### Deploying Container 
 How a container is deployed is up to you, but here's a basic guideline for deployment.
@@ -56,14 +65,6 @@ podman run -d \
         -e MONGO_INITDB_ROOT_USERNAME=reywen \
         -e MONGO_INITDB_ROOT_PASSWORD=PASSWORD \
         mongo
-```
-
-#### Pod
-By default secure websocket operates over port 443.
-```bash
-podman pod create \
-        --name reywen \
-        -p 433:443
 ```
 #### Updating
 Luckily updating Reywen easy, and can be done while the container is running!
