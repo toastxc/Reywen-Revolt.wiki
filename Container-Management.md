@@ -51,3 +51,25 @@ Configuration for the plural masquerade system.
 - **DB_PSWD**: password for mongodb
 - **DB_IP**: IP address for mongodb (should be localhost unless hosted externally)
 - **DB_PORT**: port for mongodb (default is 27017)
+
+
+#### shell.json
+Configuration for Revolt SHell.
+```json
+{
+	"enabled": false,
+	"whitelist_sudoers": true,
+	"bash_sudo":false,
+	"channel":
+	{
+		"enabled": false,
+		"channel": ""
+	}
+}
+
+```
+- **ENABLED**: turns the shell off or on
+- **WHITELIST_SUDOERS**: limits shell to sudoers only (HIGHLY RECOMMENDED)
+- **BASH_SUDO**: Does nothing, and will be removed in future
+- **CHANNEL-ENABLED**: forces shell to only work in one channel
+- **CHANNEL-CHANNEL**: then given channel for ^
