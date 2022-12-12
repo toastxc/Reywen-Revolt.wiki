@@ -5,7 +5,7 @@ You will need...
 - buildah
 - git
 
-This guide was created using Fedora 37, older versions of podman and buildah may not work the same
+This guide was created using Fedora 37, older versions of podman and buildah may not work the same. Ensure that SELinux is disabled until the container is created and deployed.
 
 
 ### Cleaning old images, containers and scripts
