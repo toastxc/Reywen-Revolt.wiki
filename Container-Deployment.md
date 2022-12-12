@@ -7,6 +7,18 @@ You will need...
 
 This guide was created using Fedora 37, older versions of podman and buildah may not work the same
 
+
+### Cleaning old images, containers and scripts
+This will clean ALL containers and images from podman and buildah
+```bash
+podman stop -a
+podman container rm -a
+podman image rm -a
+
+buildah rmi -a
+buildah rm -a
+```
+
 ### Creating container with buildah
 This script will download, compile and install Reywen to the container. It may take a while as Rust has very strong rules for compilation.
 Once completed your container is complete and ready for deployment.
@@ -47,12 +59,11 @@ podman run -d \
 ```
 
 #### Pod
-By default secure websocket operates over port 443, but two containers cannot have the same port.
-With this setup the internal port is set to `443`, and the external port is `8000`. In order to communicate with Revolt port mapping has changed so that Reywen is still able to communicate with port 443, if you do not have any web servers then ignore this and set both ports to 443.
+By default secure websocket operates over port 443.
 ```bash
 podman pod create \
         --name reywen \
-        -p 8000:443
+        -p 433:443
 ```
 #### Updating
 Luckily updating Reywen easy, and can be done while the container is running!
