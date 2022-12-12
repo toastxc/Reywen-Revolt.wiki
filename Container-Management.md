@@ -73,3 +73,20 @@ Configuration for Revolt SHell.
 - **BASH_SUDO**: Does nothing, and will be removed in future
 - **CHANNEL-ENABLED**: forces shell to only work in one channel
 - **CHANNEL-CHANNEL**: then given channel for ^
+
+#### bridge.json
+Configuration for channel bridge. Bridge 'Bridges' the activity between two channels (on revolt only).
+
+```json
+{
+	"enabled": false,
+	"channel_1": "",
+	"channel_2": ""
+
+}
+```
+- **ENABLED**: turns the bridge off or on
+- **CHANNEL_1**: first channel
+- **CHANNEL_2**: second channel (the order does not matter)
+
+
