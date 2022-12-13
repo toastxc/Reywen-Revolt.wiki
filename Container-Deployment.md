@@ -68,7 +68,7 @@ podman run -d \
 ```
 #### Updating
 Luckily updating Reywen easy, and can be done while the container is running!
-WARNING: THIS WILL REMOVED CONFIGURATION SO MAKE A BACKUP.
+Make sure that you do not stop the updating process midway through as this could break the container.
 Once done the container may need to be restarted.
 ```bash
 name=$( echo "reywen-server" ) # container name
