@@ -58,6 +58,7 @@ podman run  -d -it  \
 
 #### Mongodb Container
 It is very important to save the password and username of mongodb so that it can be added in reywen configurations once deployed.
+The mongodb container is only required for plugins, for minimal instances this and the pod are not needed!!
 ```bash
 podman run -d \
         -p 27017:27017 --name reywen-mongodb \
@@ -66,17 +67,7 @@ podman run -d \
         -e MONGO_INITDB_ROOT_PASSWORD=PASSWORD \
         mongo
 ```
-#### Updating
-Luckily updating Reywen easy, and can be done while the container is running!
-Make sure that you do not stop the updating process midway through as this could break the container.
-Once done the container may need to be restarted.
-```bash
-name=$( echo "reywen-server" ) # container name
-container=$( echo "podman exec $name" )
-$container rm Reywen-Revolt -r
-$container sh debian.sh
-podman restart $name
-```
+
 
 
 
