@@ -77,7 +77,7 @@ Like most, shell is disabled by default (and is not running on the official serv
 ```
 The last 3 options are the security options as mentioned previously.
 It should be noted that Shell has the ability to remove the reywen binary, and if reywen is not containerized it is capable of much more.
-### usage
+### Usage
 Using shell is just like using a regular bash shell, with a few differences
 namely text formatting can be a bit bugged.
 run `?/` followed by the desired command.
