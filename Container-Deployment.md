@@ -1,4 +1,4 @@
-### Prerequisites
+## Prerequisites
 
 You will need...
 - podman
@@ -19,7 +19,7 @@ buildah rmi -a
 buildah rm -a
 ```
 
-### Creating container with buildah
+## Creating container with buildah
 This script will download, compile and install Reywen to the container. It may take a while as Rust has very strong rules for compilation.
 Once completed your container is complete and ready for deployment.
 ```bash
@@ -31,7 +31,13 @@ buildah run rust-working-container sh debian.sh
 buildah config --entrypoint "sh debian.sh -D FOREGROUND" rust-working-container
 buildah commit rust-working-container reywen
 ```
-#### Pod
+## Deployment
+This example is based on the official bot's implementation
+
+
+How a container is deployed is up to you, but here's a basic guideline for deployment.
+There are two important parts of this command, the pod and the volume. It is recommended to run Reywen in a pod so that it can connect to MongoDB for database functionality. the volume is used for modifying configurations for both reywen and its plugins.
+### Pod
 A pod is a collection of containers, it is required for Reywen if you intend to connect to any database or similar service. By default secure websocket operates over port 443 but since this is a privileged port non-root podman cannot use it. In the example below internal 443 is port mapped to 1086.
 ```bash
 podman pod create \
@@ -39,16 +45,11 @@ podman pod create \
         -p 1086:443
 ```
 
-
-
-### Deploying Container 
-How a container is deployed is up to you, but here's a basic guideline for deployment.
-There are two important parts of this command, the pod and the volume. It is recommended to run Reywen in a pod so that it can connect to mongodb for database functionality. the volume is used for modifying configurations for both reywen and its plugins.
-
+### Reywen Container
 ```bash 
 dir=$( echo "/home/"$USER"/Downloads/reywen")
 
-#### Reywen Container
+
 podman run  -d -it  \
         --name reywen-server \
         -v $dir/config:/config \
@@ -56,9 +57,9 @@ podman run  -d -it  \
         localhost/reywen
 ```
 
-#### Mongodb Container
-It is very important to save the password and username of mongodb so that it can be added in reywen configurations once deployed.
-The mongodb container is only required for plugins, for minimal instances this and the pod are not needed!!
+### MongoDB Container
+It is very important to save the password and username of MongoDB so that it can be added in Reywen configurations once deployed.
+The MongoDB container is only required for plugins, for minimal instances this and the pod are not needed!!
 ```bash
 podman run -d \
         -p 27017:27017 --name reywen-mongodb \
@@ -67,7 +68,3 @@ podman run -d \
         -e MONGO_INITDB_ROOT_PASSWORD=PASSWORD \
         mongo
 ```
-
-
-
-
