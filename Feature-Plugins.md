@@ -58,6 +58,25 @@ The command prefix is `?p`, there are several commands related to the
 `send <name> <content>`: sends message as a given entry
 
 `rm <name>`: removes entry
+### Starting
+```json
+{
+    "enabled": true,
+    
+    "channel_only": false,
+    "channel": "",
+    	
+    "username": "
+    "password": "PASSWORD",
+    "ip": "localhost",
+    "port": "27017",
+    "database": "test"
+}
+```
+
+The last 5 options are for reywen's implementation of MongoDB, by default IP and port will default to localhost and 27017 (MongoDB's default port)
+
+
 
 ## Shell
 ### Description
