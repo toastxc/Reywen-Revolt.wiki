@@ -4,6 +4,9 @@ You will need...
 - podman
 - buildah
 - git
+- a Linux environment (Windows is untested, and will not receive support)
+- 1GB of RAM
+- 10GB of storage
 
 This guide was created using Fedora 37, older versions of podman and buildah may not work the same. Ensure that SELinux is disabled until the container is created and deployed.
 
