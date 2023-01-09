@@ -42,5 +42,8 @@ note: If you plan to never use some of these plugins feel free to remove them fr
       example_main(auth.clone(), &message)
 }
 ```
+## Next steps
+This is enough to get started with Reywen.
 
+For guides on how to use the libraries and methods check [here](https://github.com/toastxc/Reywen-Revolt/blob/main/example/plugin.rs ) 
 
