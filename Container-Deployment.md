@@ -3,7 +3,6 @@
 You will need...
 - podman
 - buildah
-- git
 - a Linux environment (Windows is untested, and will not receive support)
 - 1GB of RAM
 - 10GB of storage
